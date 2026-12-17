@@ -54,6 +54,9 @@ jobs:
       matrix:
         module: [agp-versions, clickup, confluence, firebase, jira, nextcloud, play, sender, slack, telegram, vk, yandexdisk]
     runs-on: ubuntu-latest
+    # The Nextcloud test server is unstable: its tests still run, but a failure doesn't fail the build.
+    # Remove once the server is back.
+    continue-on-error: ${{ matrix.module == 'nextcloud' }}
     environment: verify
     env:
       GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
